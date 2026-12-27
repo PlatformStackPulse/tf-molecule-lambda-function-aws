@@ -1,6 +1,18 @@
 # Changelog
 
 
+<a name="v1.1.1-fix-release-tag-references.6"></a>
+## [v1.1.1-fix-release-tag-references.6](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.1.0...v1.1.1-fix-release-tag-references.6) (2026-12-27)
+
+### Bug Fixes
+
+- pin atoms to release tags ([fd801e0](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/fd801e0160957174e953c079a4c6ec25a7195a98))
+
+### Documentation
+
+- **changelog:** update CHANGELOG.md [skip ci] ([5faa8a5](https://github.com/PlatformStackPulse/Terraform-module-base-template/commit/5faa8a5f32c08f1141818ad94b1e635bb5b1c0fe))
+
+
 <a name="v1.1.0"></a>
 ## [v1.1.0](https://github.com/PlatformStackPulse/Terraform-module-base-template/compare/v1.0.1-feat-implement-molecule.2...v1.1.0) (2026-05-27)
 
