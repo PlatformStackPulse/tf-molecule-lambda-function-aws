@@ -6,7 +6,7 @@
 
 # --- CloudWatch Log Group (created first for Lambda to write to) ---
 module "log_group" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git?ref=d05ce1626c5f7079ed66a5888fb58e2556d4e9aa"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git?ref=v1.1.0"
 
   context           = module.this.context
   log_group_name    = "/aws/lambda/${module.this.id}"
@@ -16,7 +16,7 @@ module "log_group" {
 
 # --- Lambda Function ---
 module "function" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git?ref=89ef0df3aea9e41890875f501004ff428b102bba"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git?ref=v1.1.0"
 
   context               = module.this.context
   description           = var.description
@@ -36,7 +36,7 @@ module "function" {
 
 # --- Invoke Permission (optional, for API Gateway / EventBridge / etc.) ---
 module "permission" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-permission-aws.git?ref=f9cb20f9bfbff65fbc58b9f7eacafc418375aef0"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-lambda-permission-aws.git?ref=v1.1.0"
   count  = var.permission_principal != null ? 1 : 0
 
   context       = module.this.context

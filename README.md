@@ -17,7 +17,7 @@ Terraform molecule that composes Lambda atoms into a production-ready AWS Lambda
 - **Dedicated CloudWatch log group** — created ahead of the function at `/aws/lambda/<id>` with configurable retention and optional KMS encryption.
 - **Optional invoke permission** — grants a named principal (e.g. `apigateway.amazonaws.com`, `events.amazonaws.com`) permission to invoke the function; created only when `permission_principal` is set.
 - **tf-label identity & tagging** — consistent naming and tags via `namespace`/`environment`/`stage`/`name` (or a passed-in `context`), and an `enabled` switch to create nothing.
-- **Composed from pinned atoms** — every underlying atom is sourced at a fixed commit SHA for reproducible builds.
+- **Composed from pinned atoms** — every underlying atom is sourced at a release tag for reproducible builds.
 
 ### Atoms Composed
 
@@ -31,7 +31,7 @@ Terraform molecule that composes Lambda atoms into a production-ready AWS Lambda
 
 ```hcl
 module "api_handler" {
-  source = "git::https://github.com/PlatformStackPulse/tf-molecule-lambda-function-aws.git?ref=v1.0.0"
+  source = "git::https://github.com/PlatformStackPulse/tf-molecule-lambda-function-aws.git?ref=v1.1.1"
 
   namespace   = "psp"
   environment = "prod"
@@ -74,9 +74,9 @@ No providers.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_function"></a> [function](#module\_function) | git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git | 89ef0df3aea9e41890875f501004ff428b102bba |
-| <a name="module_log_group"></a> [log\_group](#module\_log\_group) | git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git | d05ce1626c5f7079ed66a5888fb58e2556d4e9aa |
-| <a name="module_permission"></a> [permission](#module\_permission) | git::https://github.com/PlatformStackPulse/tf-atom-lambda-permission-aws.git | f9cb20f9bfbff65fbc58b9f7eacafc418375aef0 |
+| <a name="module_function"></a> [function](#module\_function) | git::https://github.com/PlatformStackPulse/tf-atom-lambda-function-aws.git | v1.1.0 |
+| <a name="module_log_group"></a> [log\_group](#module\_log\_group) | git::https://github.com/PlatformStackPulse/tf-atom-cloudwatch-log-group-aws.git | v1.1.0 |
+| <a name="module_permission"></a> [permission](#module\_permission) | git::https://github.com/PlatformStackPulse/tf-atom-lambda-permission-aws.git | v1.1.0 |
 | <a name="module_this"></a> [this](#module\_this) | git::https://github.com/PlatformStackPulse/tf-label.git | v1.0.0 |
 
 ### Resources
